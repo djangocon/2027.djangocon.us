@@ -2,7 +2,10 @@
   <div class="container mx-auto text-center">
     <div class="flex gap-2 px-4 flex-col justify-center">
       <div class="my-8 flex flex-col items-center gap-8">
+        {% assign current_phase = preview_phase | default: site.phase %}
+        {% unless current_phase == "archived" %}
         <a class="button button-lg bg-white px-12" href="{{ site.ticket_link }}">Buy Tickets</a>
+        {% endunless %}
       </div>
 
       {% include "conf-social-share.html" %}
