@@ -61,6 +61,11 @@ def generate_urls(presenter: Presenter) -> str:
         urls.append(f"[github](https://github.com/{presenter.social.github})")
     if presenter.social.twitter:
         urls.append(f"[twitter](https://twitter.com/{presenter.social.twitter})")
+    if presenter.social.linkedin:
+        linkedin = presenter.social.linkedin
+        if "linkedin.com" not in linkedin:
+            linkedin = f"https://www.linkedin.com/in/{linkedin}"
+        urls.append(f"[linkedin]({linkedin})")
     if presenter.social.mastodon:
         urls.append(f"[mastodon]({presenter.social.mastodon})")
     if presenter.social.website:

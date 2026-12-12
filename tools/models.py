@@ -25,6 +25,7 @@ class Social(BaseModel):
     twitter: str | None = None
     bluesky: str | None = None
     instagram: str | None = None
+    linkedin: str | None = None
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

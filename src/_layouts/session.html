@@ -155,6 +155,21 @@
                           </a>
                         </li>
                       {% endif %}
+                      {% if presenter.data.social.linkedin %}
+                        <li>
+                          <a
+                            href="{% if presenter.data.social.linkedin contains "linkedin.com" %}{{ presenter.data.social.linkedin }}{% else %}https://www.linkedin.com/in/{{ presenter.data.social.linkedin }}{% endif %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="hover:text-social-linkedin"
+                            aria-label="LinkedIn">
+                            <svg class="icon">
+                              <title>LinkedIn</title>
+                              <use xlink:href="#linkedin-icon"></use>
+                            </svg>
+                          </a>
+                        </li>
+                      {% endif %}
                       {% if presenter.data.social.mastodon not null %}
                         <li>
                           <a
