@@ -1,0 +1,105 @@
+/*
+  Print styles (Cmd/Ctrl + P and "Save as PDF").
+*/
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Site chrome: the fixed header would repeat over every page. */
+  #SiteHeader,
+  #SiteFooter,
+  #SiteBody > aside,
+  #SiteBody > img,
+  #SiteBody > a[href="#SiteMain"] {
+    display: none !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  article,
+  li,
+  tr {
+    break-inside: avoid;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  /*
+    Sponsorship prospectus: print on a wide page with Letter proportions
+    so the desktop (lg) layout is kept. It scales down evenly to fit
+    Letter or A4 paper.
+  */
+  @page prospectus {
+    size: 1200px 1553px;
+    margin: 40px 0;
+  }
+
+  body.prospectus {
+    page: prospectus;
+  }
+
+  .prospectus .overflow-x-auto {
+    overflow: visible;
+  }
+
+  .prospectus table {
+    min-width: 0;
+  }
+
+  /*
+    Media queries are matched against the paper size, not the named page,
+    so the md/lg layout classes this page uses are applied here directly.
+  */
+  .prospectus .md\:grid-cols-2,
+  .prospectus .lg\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .prospectus .lg\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .prospectus .lg\:col-span-3 {
+    grid-column: span 3 / span 3;
+  }
+
+  .prospectus .lg\:row-span-2 {
+    grid-row: span 2 / span 2;
+  }
+
+  .prospectus .lg\:flex-row {
+    flex-direction: row;
+  }
+
+  .prospectus .lg\:items-baseline {
+    align-items: baseline;
+  }
+
+  .prospectus .lg\:w-1\/3 {
+    width: 33.333333%;
+  }
+
+  .prospectus .lg\:flex-1 {
+    flex: 1 1 0%;
+  }
+
+  .prospectus .lg\:gap-6 {
+    gap: 1.5rem;
+  }
+
+  .prospectus .lg\:gap-16 {
+    gap: 4rem;
+  }
+
+  .prospectus .lg\:p-12 {
+    padding: 3rem;
+  }
+}
