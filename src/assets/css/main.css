@@ -14,6 +14,7 @@
 @import "views/_index.css";
 
 @import "utilities/_fonts.css";
+@import "utilities/_print.css";
 
 @import "tailwindcss/utilities";
 
